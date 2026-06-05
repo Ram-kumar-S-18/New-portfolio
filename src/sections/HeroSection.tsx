@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { FadeIn } from '../components/FadeIn';
 import { ContactButton } from '../components/ContactButton';
-import { Magnet } from '../components/Magnet';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { Magnet } from '../components/Magnet';
 
 export const HeroSection = () => {
   const navLinks = ["About", "Services", "Projects", "Contact"];
@@ -44,7 +44,7 @@ export const HeroSection = () => {
       <div id="hero-canvas-container" className="absolute inset-0 z-0 pointer-events-none" />
 
       {/* Hero Heading Container */}
-      <div className="relative w-full z-20 flex flex-col items-center justify-center text-center md:flex-grow mt-4 md:mt-0 md:-mt-5 overflow-hidden">
+      <div className="relative w-full z-20 flex flex-col items-center justify-center text-center md:flex-row md:items-start md:justify-center md:flex-grow mt-4 md:mt-0 md:-mt-5 overflow-hidden">
         <FadeIn delay={0.15} y={40} className="w-full text-center">
           <h1 
             className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full"
@@ -59,7 +59,7 @@ export const HeroSection = () => {
       <FadeIn delay={0.3} y={20} className="w-full text-center z-20 md:hidden px-4">
         <p
           style={{ fontSize: 'clamp(0.9rem, 4vw, 1.25rem)' }}
-          className="text-text-secondary font-light uppercase tracking-widest leading-relaxed max-w-[320px] mx-auto"
+          className="text-text-secondary font-light uppercase tracking-widest leading-relaxed max-w-md mx-auto"
         >
           a full stack engineer architecting seamless logic and bold digital experiences
         </p>
@@ -74,7 +74,7 @@ export const HeroSection = () => {
       <FadeIn
         delay={0.6}
         y={30}
-        className="relative md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-0 z-10 w-full max-w-[280px] md:max-w-none md:w-[320px] sm:md:w-[380px] md:md:w-[480px] lg:md:w-[560px] mt-6 md:mt-0"
+        className="relative md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-0 z-10 w-full max-w-[300px] md:max-w-none md:w-[440px] lg:w-[520px] mt-6 md:mt-0 flex items-center justify-center"
       >
         <Magnet
           padding={150}
@@ -83,12 +83,16 @@ export const HeroSection = () => {
           inactiveTransition="transform 0.6s ease-in-out"
           className="w-full h-full flex items-center justify-center"
         >
-          <img
-            id="hero-avatar"
-            src="/avatar-removebg-preview.png"
-            alt="Ram Portrait"
-            className="w-full h-auto object-contain select-none pointer-events-none"
-          />
+          {/* Dark rounded panel behind avatar — looks identical in light & dark themes */}
+          <div className="relative w-full rounded-[32px] overflow-hidden" style={{ background: 'radial-gradient(ellipse at center bottom, #1a1a2e 0%, #0C0C0C 70%)' }}>
+            <img
+              id="hero-avatar"
+              src="/avatar.png"
+              alt="Ram Portrait"
+              className="w-full h-auto object-contain select-none"
+              style={{ display: 'block', mixBlendMode: 'normal', filter: 'none' }}
+            />
+          </div>
         </Magnet>
       </FadeIn>
 
@@ -98,7 +102,7 @@ export const HeroSection = () => {
         <FadeIn delay={0.35} y={20} className="w-auto text-left">
           <p
             style={{ fontSize: 'clamp(0.8rem, 1.6vw, 1.5rem)' }}
-            className="text-text-secondary font-light uppercase tracking-widest leading-relaxed max-w-[240px] md:max-w-[300px]"
+            className="text-text-secondary font-light uppercase tracking-widest leading-relaxed max-w-[450px]"
           >
             a full stack engineer architecting seamless logic and bold digital experiences
           </p>

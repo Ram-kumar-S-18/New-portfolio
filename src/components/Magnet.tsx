@@ -1,4 +1,4 @@
-import { useRef, useEffect, type ReactElement } from 'react';
+import { useRef, useState, useEffect, type ReactElement, type CSSProperties } from 'react';
 
 interface MagnetProps {
   children: ReactElement;
@@ -18,17 +18,14 @@ export const Magnet = ({
   className = "",
 }: MagnetProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    // Set initial styles
-    el.style.transition = inactiveTransition;
-    el.style.willChange = 'transform';
-
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
+      if (!containerRef.current) return;
+
+      const rect = containerRef.current.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
 
@@ -40,24 +37,31 @@ export const Magnet = ({
       const isWithinY = mouseY >= rect.top - padding && mouseY <= rect.bottom + padding;
 
       if (isWithinX && isWithinY) {
+        setIsActive(true);
+        // Calculate the translate offset divided by strength
         const deltaX = (mouseX - centerX) / strength;
         const deltaY = (mouseY - centerY) / strength;
-        el.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0)`;
-        el.style.transition = activeTransition;
+        setPosition({ x: deltaX, y: deltaY });
       } else {
-        el.style.transform = 'translate3d(0, 0, 0)';
-        el.style.transition = inactiveTransition;
+        setIsActive(false);
+        setPosition({ x: 0, y: 0 });
       }
     };
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mousemove', handleMouseMove);
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, [padding, strength, activeTransition, inactiveTransition]);
+  }, [padding, strength]);
+
+  const style: CSSProperties = {
+    transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
+    transition: isActive ? activeTransition : inactiveTransition,
+    willChange: 'transform',
+  };
 
   return (
-    <div ref={containerRef} className={className}>
+    <div ref={containerRef} style={style} className={className}>
       {children}
     </div>
   );

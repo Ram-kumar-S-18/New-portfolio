@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Dev/build utilities (not part of deployed output)
+scratch/
+/avatar.png

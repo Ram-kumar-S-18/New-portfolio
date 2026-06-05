@@ -22,12 +22,6 @@
     --border-color: rgba(215, 226, 234, 0.1);
   }
 
-  #hero-avatar {
-    mix-blend-mode: normal !important;
-    filter: none !important;
-    -webkit-filter: none !important;
-    background: transparent !important;
-  }
 }
 
 /* Global Reset */
