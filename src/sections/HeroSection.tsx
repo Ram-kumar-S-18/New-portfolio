@@ -15,9 +15,12 @@ export const HeroSection = () => {
   };
 
   return (
-    <section id="hero" className="relative h-screen flex flex-col justify-between overflow-x-clip select-none px-6 md:px-10 pb-7 sm:pb-8 md:pb-10">
+    <section 
+      id="hero" 
+      className="relative min-h-screen md:h-screen flex flex-col justify-between overflow-x-clip select-none px-6 md:px-10 pb-8 md:pb-10 pt-4 md:pt-0 gap-6 md:gap-0 items-center md:items-stretch"
+    >
       {/* Navbar */}
-      <FadeIn delay={0} y={-20} as="nav" className="w-full flex justify-between items-center pt-6 md:pt-8 z-30">
+      <FadeIn delay={0} y={-20} as="nav" className="w-full flex justify-between items-center pt-2 md:pt-8 z-30">
         <div className="flex gap-4 sm:gap-6 md:gap-8 items-center">
           {navLinks.map((link, i) => (
             <motion.button
@@ -41,7 +44,7 @@ export const HeroSection = () => {
       <div id="hero-canvas-container" className="absolute inset-0 z-0 pointer-events-none" />
 
       {/* Hero Heading Container */}
-      <div className="relative w-full z-20 flex-grow flex items-start justify-center mt-8 sm:mt-4 md:-mt-5 overflow-hidden">
+      <div className="relative w-full z-20 flex flex-col items-center justify-center text-center md:flex-grow mt-4 md:mt-0 md:-mt-5 overflow-hidden">
         <FadeIn delay={0.15} y={40} className="w-full text-center">
           <h1 
             className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full"
@@ -52,11 +55,26 @@ export const HeroSection = () => {
         </FadeIn>
       </div>
 
-      {/* Hero Portrait - absolute centered with Magnet (mouse following effect) */}
+      {/* Mobile-Only Description (Subtext) */}
+      <FadeIn delay={0.3} y={20} className="w-full text-center z-20 md:hidden px-4">
+        <p
+          style={{ fontSize: 'clamp(0.9rem, 4vw, 1.25rem)' }}
+          className="text-text-secondary font-light uppercase tracking-widest leading-relaxed max-w-[320px] mx-auto"
+        >
+          a full stack engineer architecting seamless logic and bold digital experiences
+        </p>
+      </FadeIn>
+
+      {/* Mobile-Only Contact Button */}
+      <FadeIn delay={0.4} y={20} className="z-20 md:hidden">
+        <ContactButton onClick={() => handleScrollTo('contact')} />
+      </FadeIn>
+
+      {/* Hero Portrait - relative flow on mobile, absolute centered on desktop */}
       <FadeIn
         delay={0.6}
         y={30}
-        className="absolute left-1/2 -translate-x-1/2 z-10 w-[320px] sm:w-[380px] md:w-[480px] lg:w-[560px] bottom-0 origin-bottom"
+        className="relative md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-0 z-10 w-full max-w-[280px] md:max-w-none md:w-[320px] sm:md:w-[380px] md:md:w-[480px] lg:md:w-[560px] mt-6 md:mt-0"
       >
         <Magnet
           padding={150}
@@ -74,13 +92,13 @@ export const HeroSection = () => {
         </Magnet>
       </FadeIn>
 
-      {/* Bottom Bar */}
-      <div className="w-full flex flex-col sm:flex-row justify-between items-center sm:items-end z-20 gap-6 sm:gap-0 mt-auto">
+      {/* Desktop-Only Bottom Bar */}
+      <div className="hidden md:flex w-full justify-between items-end z-20 mt-auto">
         {/* Left Side: Pitch Text */}
-        <FadeIn delay={0.35} y={20} className="w-full sm:w-auto text-center sm:text-left">
+        <FadeIn delay={0.35} y={20} className="w-auto text-left">
           <p
             style={{ fontSize: 'clamp(0.8rem, 1.6vw, 1.5rem)' }}
-            className="text-text-secondary font-light uppercase tracking-widest leading-relaxed max-w-[280px] sm:max-w-[240px] md:max-w-[300px] mx-auto sm:mx-0"
+            className="text-text-secondary font-light uppercase tracking-widest leading-relaxed max-w-[240px] md:max-w-[300px]"
           >
             a full stack engineer architecting seamless logic and bold digital experiences
           </p>
