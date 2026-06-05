@@ -1,4 +1,4 @@
-import { type ReactNode, type ComponentType } from 'react';
+import { type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 
 interface FadeInProps {
@@ -8,8 +8,17 @@ interface FadeInProps {
   x?: number;
   y?: number;
   className?: string;
-  as?: keyof typeof motion | ComponentType<any>;
+  as?: 'div' | 'section' | 'nav' | 'header' | 'footer' | 'span';
 }
+
+const motionElements = {
+  div: motion.div,
+  section: motion.section,
+  nav: motion.nav,
+  header: motion.header,
+  footer: motion.footer,
+  span: motion.span,
+};
 
 export const FadeIn = ({
   children,
@@ -20,8 +29,7 @@ export const FadeIn = ({
   className = '',
   as = 'div',
 }: FadeInProps) => {
-  // Use motion.create for dynamic tag rendering
-  const MotionEl = motion.create(as as any);
+  const MotionEl = motionElements[as] || motion.div;
 
   return (
     <MotionEl

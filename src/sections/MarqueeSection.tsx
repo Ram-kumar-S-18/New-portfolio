@@ -14,12 +14,12 @@ const row1Skills = [
 const row2Skills = [
   { name: "Java", icon: "devicon-java-plain colored" },
   { name: "AWS Cloud", icon: "devicon-amazonwebservices-plain colored" },
-  { name: "Linux OS", icon: "devicon-linux-plain text-white" },
+  { name: "Linux OS", icon: "devicon-linux-plain text-text-primary" },
   { name: "Git", icon: "devicon-git-plain colored" },
-  { name: "GitHub", icon: "devicon-github-original text-white" },
+  { name: "GitHub", icon: "devicon-github-original text-text-primary" },
   { name: "VS Code", icon: "devicon-vscode-plain colored" },
   { name: "Antigravity", icon: "devicon-google-plain colored" },
-  { name: "Data Structures", icon: "ri-code-box-line text-[#D7E2EA]" },
+  { name: "Data Structures", icon: "ri-code-box-line text-text-secondary" },
 ];
 
 const row1Tripled = [...row1Skills, ...row1Skills, ...row1Skills];
@@ -64,7 +64,7 @@ export const MarqueeSection = () => {
     <section
       ref={sectionRef}
       id="marquee"
-      className="bg-[#0C0C0C] pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden flex flex-col gap-4 select-none"
+      className="bg-bg-primary pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden flex flex-col gap-4 select-none transition-colors duration-300"
     >
       {/* Row 1: moves RIGHT */}
       <div className="w-full overflow-hidden">
@@ -76,10 +76,10 @@ export const MarqueeSection = () => {
           {row1Tripled.map((skill, i) => (
             <div
               key={`r1-${i}`}
-              className="flex items-center gap-4 bg-[#D7E2EA]/5 border border-[#D7E2EA]/10 rounded-full px-8 py-5 flex-shrink-0 hover:bg-[#D7E2EA]/10 hover:border-[#D7E2EA]/30 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 cursor-pointer group"
+              className="flex items-center gap-4 bg-card-bg border border-border-color rounded-full px-8 py-5 flex-shrink-0 hover:bg-bg-secondary hover:border-accent/30 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 cursor-pointer group shadow-sm"
             >
               {skill.icon && <i className={`${skill.icon} text-3xl group-hover:rotate-12 transition-transform duration-300`} />}
-              <span className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-[#D7E2EA] tracking-wider whitespace-nowrap">
+              <span className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-text-secondary group-hover:text-accent tracking-wider whitespace-nowrap transition-colors duration-300">
                 {skill.name}
               </span>
             </div>
@@ -97,10 +97,10 @@ export const MarqueeSection = () => {
           {row2Tripled.map((skill, i) => (
             <div
               key={`r2-${i}`}
-              className="flex items-center gap-4 bg-[#D7E2EA]/5 border border-[#D7E2EA]/10 rounded-full px-8 py-5 flex-shrink-0 hover:bg-[#D7E2EA]/10 hover:border-[#D7E2EA]/30 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 cursor-pointer group"
+              className="flex items-center gap-4 bg-card-bg border border-border-color rounded-full px-8 py-5 flex-shrink-0 hover:bg-bg-secondary hover:border-accent/30 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 cursor-pointer group shadow-sm"
             >
               {skill.icon && <i className={`${skill.icon} text-3xl group-hover:rotate-12 transition-transform duration-300`} />}
-              <span className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-[#D7E2EA] tracking-wider whitespace-nowrap">
+              <span className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-text-secondary group-hover:text-accent tracking-wider whitespace-nowrap transition-colors duration-300">
                 {skill.name}
               </span>
             </div>

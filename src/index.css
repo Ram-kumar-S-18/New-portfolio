@@ -2,6 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f0f4f8;
+    --text-primary: #0C0C0C;
+    --text-secondary: #4a5568;
+    --accent-color: #0ea5e9;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(0, 0, 0, 0.1);
+  }
+  .dark {
+    --bg-primary: #0C0C0C;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #D7E2EA;
+    --accent-color: #38bdf8;
+    --card-bg: rgba(215, 226, 234, 0.05);
+    --border-color: rgba(215, 226, 234, 0.1);
+  }
+
+  #hero-avatar {
+    mix-blend-mode: normal !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    background: transparent !important;
+  }
+}
+
 /* Global Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -13,9 +41,11 @@ html,
 body,
 #root,
 .main-wrapper {
-  background-color: #0C0C0C;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: 'Kanit', sans-serif;
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .main-wrapper {

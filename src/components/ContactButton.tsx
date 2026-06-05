@@ -6,21 +6,13 @@ interface ContactButtonProps {
 }
 
 export const ContactButton = ({ onClick, className = '' }: ContactButtonProps) => {
-  const gradientBg = "linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)";
-  const shadowStyle = "0px 4px 4px rgba(181, 1, 167, 0.25), inset 4px 4px 12px #7721B1";
-  
   return (
     <motion.button
       onClick={onClick}
-      style={{
-        background: gradientBg,
-        boxShadow: shadowStyle,
-        outlineOffset: '-3px',
-      }}
       whileHover={{ scale: 1.05, y: -2 }}
       whileTap={{ scale: 0.95 }}
       transition={{ type: "spring", stiffness: 400, damping: 15 }}
-      className={`rounded-full outline outline-2 outline-white text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base cursor-pointer ${className}`}
+      className={`rounded-full border-2 border-transparent bg-gradient-to-r from-[#18011F] via-[#B600A8] to-[#BE4C00] bg-[length:200%_auto] hover:animate-gradient-shift text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base cursor-pointer shadow-lg hover:shadow-xl transition-all duration-300 ${className}`}
     >
       Contact Me
     </motion.button>

@@ -12,7 +12,7 @@ import { Footer } from './components/Footer';
 
 function App() {
   return (
-    <div className="main-wrapper bg-[#0C0C0C]">
+    <div className="main-wrapper bg-bg-primary text-text-primary">
       <HeroSection />
       <MarqueeSection />
       <AboutSection />

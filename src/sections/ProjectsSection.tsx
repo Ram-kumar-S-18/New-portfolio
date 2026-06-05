@@ -11,6 +11,7 @@ interface Project {
   col1Img1: string;
   col1Img2: string;
   col2Img: string;
+  video?: string;
 }
 
 const stickyProjectsList: Project[] = [
@@ -21,7 +22,8 @@ const stickyProjectsList: Project[] = [
     description: "Augmented Reality (AR) app built using Unity. Integrated Arduino Uno & ESP-12E to bridge hardware/software for interactive training workflows.",
     col1Img1: "/projects/ar_hardware_setup_1780640698856.png",
     col1Img2: "/projects/ar_tablet_view_1780640713772.png",
-    col2Img: "/projects/ar_unity_editor_1780640728170.png"
+    col2Img: "/projects/ar_unity_editor_1780640728170.png",
+    video: "" // Add your video URL here, e.g. "/projects/ar-demo.mp4"
   },
   {
     num: "02",
@@ -97,7 +99,7 @@ export const ProjectsSection = () => {
   return (
     <section
       id="projects"
-      className="bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 px-5 sm:px-8 md:px-10 pt-24 pb-32 select-none z-10 relative"
+      className="bg-bg-primary rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 px-5 sm:px-8 md:px-10 pt-24 pb-32 select-none z-10 relative transition-colors duration-300"
     >
       <div className="max-w-5xl mx-auto">
         {/* Heading */}
@@ -123,17 +125,17 @@ export const ProjectsSection = () => {
         </div>
 
         {/* More Ventures Grid */}
-        <div className="w-full border-t border-[#D7E2EA]/10 pt-20">
+        <div className="w-full border-t border-border-color pt-20">
           <FadeIn delay={0} y={30} className="mb-12 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
-              <span className="text-[#D7E2EA]/50 uppercase tracking-widest text-xs font-semibold">
+              <span className="text-text-secondary uppercase tracking-widest text-xs font-semibold">
                 Complete Works
               </span>
               <h3 className="hero-heading font-black uppercase text-3xl sm:text-4xl md:text-5xl tracking-tight mt-1">
                 More Ventures
               </h3>
             </div>
-            <p className="text-[#D7E2EA]/60 max-w-sm text-sm font-light leading-relaxed text-center md:text-right">
+            <p className="text-text-secondary max-w-sm text-sm font-light leading-relaxed text-center md:text-right">
               Explore secondary applications, utility builds, and interactive tools from Ramkumar&apos;s development history.
             </p>
           </FadeIn>
@@ -157,41 +159,41 @@ export const ProjectsSection = () => {
                     hover: { y: -3, scale: 1.03 },
                     tap: { scale: 0.98 },
                   }}
-                  className="bg-[#D7E2EA]/5 border border-[#D7E2EA]/10 hover:border-[#D7E2EA]/30 rounded-[24px] p-6 flex flex-col justify-between group cursor-pointer transition-colors duration-300"
+                  className="bg-card-bg border border-border-color hover:border-accent/50 rounded-[24px] p-6 flex flex-col justify-between group cursor-pointer transition-colors duration-300 shadow-sm hover:shadow-md"
                 >
                   <div className="flex flex-col gap-4">
                     {/* Header */}
                     <div className="flex justify-between items-center w-full">
                       <motion.div
                         variants={{
-                          hover: { rotate: 360, backgroundColor: "#D7E2EA", color: "#0C0C0C" }
+                          hover: { rotate: 360, backgroundColor: "var(--accent-color)", color: "#fff" }
                         }}
                         transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                        className="p-3 bg-[#D7E2EA]/10 rounded-xl text-[#D7E2EA] flex items-center justify-center w-10 h-10"
+                        className="p-3 bg-bg-secondary border border-border-color rounded-xl text-text-primary flex items-center justify-center w-10 h-10 shadow-sm"
                       >
                         <i className={`${project.icon} text-lg`} />
                       </motion.div>
-                      <span className="text-[#D7E2EA]/50 uppercase tracking-wider text-[10px] font-semibold">
+                      <span className="text-text-secondary uppercase tracking-wider text-[10px] font-semibold">
                         {project.category}
                       </span>
                     </div>
 
                     {/* Content */}
                     <div className="flex flex-col gap-1.5">
-                      <h4 className="text-white font-medium text-lg tracking-wide uppercase group-hover:text-[#BBCCD7] transition-colors duration-200">
+                      <h4 className="text-text-primary font-medium text-lg tracking-wide uppercase group-hover:text-accent transition-colors duration-200">
                         {project.name}
                       </h4>
-                      <p className="text-[#D7E2EA]/75 font-light text-xs sm:text-sm leading-relaxed">
+                      <p className="text-text-secondary font-light text-xs sm:text-sm leading-relaxed">
                         {project.description}
                       </p>
                     </div>
                   </div>
 
                   {/* Tech Stack & Footer Links */}
-                  <div className="flex flex-col gap-4 mt-6 border-t border-[#D7E2EA]/5 pt-4">
+                  <div className="flex flex-col gap-4 mt-6 border-t border-border-color pt-4">
                     <div className="flex flex-wrap gap-1.5">
                       {project.techStack.map((tech, i) => (
-                        <span key={i} className="text-[10px] bg-[#D7E2EA]/10 text-[#D7E2EA]/80 px-2 py-0.5 rounded">
+                        <span key={i} className="text-[10px] bg-bg-secondary text-text-secondary px-2 py-0.5 rounded border border-border-color">
                           {tech}
                         </span>
                       ))}
@@ -201,7 +203,7 @@ export const ProjectsSection = () => {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs text-[#D7E2EA]/60 hover:text-white transition-colors duration-200 font-medium uppercase tracking-wider w-fit"
+                        className="inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-accent transition-colors duration-200 font-medium uppercase tracking-wider w-fit"
                       >
                         <span>Demo Link</span>
                         <i className="ri-external-link-line" />
@@ -249,27 +251,27 @@ const ProjectCard = ({ project, index, totalCards }: ProjectCardProps) => {
           scale,
           top: `calc(var(--sticky-top, 6rem) + ${index * 28}px)`,
         }}
-        className="sticky w-full bg-[#0C0C0C] rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] p-4 sm:p-6 md:p-8 flex flex-col gap-6 md:gap-8 [--sticky-top:6rem] md:[--sticky-top:8rem] shadow-2xl shadow-black/50"
+        className="sticky w-full bg-bg-primary rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border border-border-color p-4 sm:p-6 md:p-8 flex flex-col gap-6 md:gap-8 [--sticky-top:6rem] md:[--sticky-top:8rem] shadow-[0_30px_50px_-15px_rgba(0,0,0,0.1)] transition-colors duration-300"
       >
         {/* Top Row */}
         <div className="flex justify-between items-center w-full">
           <div className="flex items-center gap-4 sm:gap-6 flex-grow pr-4">
             {/* Number */}
             <span
-              style={{ fontSize: 'clamp(2.5rem, 7vw, 90px)' }}
-              className="font-black text-[#D7E2EA] leading-none"
+              style={{ fontSize: 'clamp(3rem, 8vw, 90px)' }}
+              className="font-black text-text-primary opacity-20 leading-none"
             >
               {project.num}
             </span>
             {/* Project Title Stack */}
             <div className="flex flex-col max-w-lg">
-              <span className="text-[#D7E2EA]/60 uppercase tracking-widest text-[0.65rem] sm:text-xs font-semibold">
+              <span className="text-text-secondary uppercase tracking-widest text-[0.65rem] sm:text-xs font-semibold">
                 {project.category}
               </span>
-              <h3 className="text-white font-medium uppercase text-sm sm:text-lg md:text-2xl tracking-wider mb-1 line-clamp-1">
+              <h3 className="text-text-primary font-medium uppercase text-lg sm:text-xl md:text-2xl tracking-wider mb-1 line-clamp-1">
                 {project.name}
               </h3>
-              <p className="text-[#D7E2EA]/70 font-light text-xs leading-relaxed hidden sm:line-clamp-2 md:line-clamp-3">
+              <p className="text-text-secondary font-light text-xs sm:text-sm leading-relaxed hidden sm:block line-clamp-2 md:line-clamp-3">
                 {project.description}
               </p>
             </div>
@@ -279,31 +281,47 @@ const ProjectCard = ({ project, index, totalCards }: ProjectCardProps) => {
           <LiveProjectButton />
         </div>
 
-        {/* Bottom Row: Image Grid */}
-        <div className="flex flex-row gap-4 sm:gap-6 w-full flex-grow items-stretch">
-          {/* Left Column (40% width) */}
-          <div className="w-[40%] flex flex-col gap-4 sm:gap-6">
+        {/* Bottom Row: Asymmetrical Overlapping Image/Video Grid */}
+        <div className="flex flex-col md:flex-row gap-4 sm:gap-6 w-full flex-grow items-stretch relative mt-4 sm:mt-6">
+          {/* Left Column (Foreground) */}
+          <div className="w-full md:w-[45%] flex flex-col gap-4 sm:gap-6 z-20">
             <img
               src={project.col1Img1}
               alt={`${project.name} - Image 1`}
-              className="w-full object-cover rounded-[20px] sm:rounded-[35px] md:rounded-[50px]"
-              style={{ height: 'clamp(130px, 16vw, 230px)' }}
+              className="w-full object-cover rounded-[20px] sm:rounded-[35px] md:rounded-[40px] shadow-[0_15px_30px_rgba(0,0,0,0.5)] border border-white/10 transition-transform duration-500 hover:scale-[1.02]"
+              style={{ height: 'clamp(150px, 20vw, 230px)' }}
             />
             <img
               src={project.col1Img2}
               alt={`${project.name} - Image 2`}
-              className="w-full object-cover rounded-[20px] sm:rounded-[35px] md:rounded-[50px] flex-grow"
-              style={{ height: 'clamp(160px, 22vw, 340px)' }}
+              className="w-full object-cover rounded-[20px] sm:rounded-[35px] md:rounded-[40px] shadow-[0_15px_30px_rgba(0,0,0,0.5)] border border-white/10 flex-grow transition-transform duration-500 hover:scale-[1.02]"
+              style={{ height: 'clamp(180px, 25vw, 340px)' }}
             />
           </div>
 
-          {/* Right Column (60% width) */}
-          <div className="w-[60%] flex">
-            <img
-              src={project.col2Img}
-              alt={`${project.name} - Cover`}
-              className="w-full h-full object-cover rounded-[20px] sm:rounded-[35px] md:rounded-[50px]"
-            />
+          {/* Right Column (Background Overlapping) - Layered on mobile too! */}
+          <div className="w-[90%] md:w-[65%] flex ml-auto sm:ml-12 md:-ml-[10%] -mt-16 sm:-mt-24 md:mt-0 z-10 relative group rounded-[20px] sm:rounded-[35px] md:rounded-[50px] overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-border-color bg-bg-secondary">
+            {project.video ? (
+              <video 
+                src={project.video} 
+                poster={project.col2Img}
+                autoPlay 
+                loop 
+                muted 
+                playsInline 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+              />
+            ) : (
+              <img
+                src={project.col2Img}
+                alt={`${project.name} - Cover`}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+              />
+            )}
+            
+            {/* Gradient Overlay for blending */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 dark:from-[#0C0C0C] via-transparent to-transparent pointer-events-none opacity-60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/10 dark:from-[#0C0C0C] via-transparent to-transparent pointer-events-none opacity-40 hidden md:block" />
           </div>
         </div>
       </motion.div>

@@ -12,64 +12,45 @@ export const AnimatedText = ({ text, className = "", style }: AnimatedTextProps)
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0.8", "end 0.2"]
+    offset: ["start 0.85", "end 0.15"]
   });
 
   const words = text.split(" ");
-  
-  let globalCharIndex = 0;
-  const totalChars = text.length;
+  const totalWords = words.length;
 
   return (
     <p ref={containerRef} className={className} style={style}>
       {words.map((word, wordIdx) => {
-        const chars = word.split("");
+        const start = wordIdx / totalWords;
+        const end = Math.min(1, start + 0.2); // Smooth overlap
+        
         return (
-          <span key={wordIdx} className="inline-block whitespace-nowrap">
-            {chars.map((char, charIdx) => {
-              const index = globalCharIndex;
-              globalCharIndex++;
-              
-              // Calculate scroll-reveal range with a small overlap (0.15) for smooth blending
-              const start = index / totalChars;
-              const end = Math.min(1, start + 0.15);
-              
-              return (
-                <Character
-                  key={charIdx}
-                  char={char}
-                  progress={scrollYProgress}
-                  range={[start, end]}
-                />
-              );
-            })}
-            {/* Add space between words */}
-            {wordIdx < words.length - 1 && (
-              <span key={`space-${wordIdx}`} className="relative inline-block">
-                &nbsp;
-              </span>
-            )}
-          </span>
+          <Word
+            key={wordIdx}
+            word={word}
+            progress={scrollYProgress}
+            range={[start, end]}
+          />
         );
       })}
     </p>
   );
 };
 
-interface CharacterProps {
-  char: string;
+interface WordProps {
+  word: string;
   progress: MotionValue<number>;
   range: [number, number];
 }
 
-const Character = ({ char, progress, range }: CharacterProps) => {
+const Word = ({ word, progress, range }: WordProps) => {
   const opacity = useTransform(progress, range, [0.2, 1]);
   
   return (
-    <span className="relative inline-block">
-      <span className="opacity-0">{char}</span>
+    <span className="relative inline-block mr-[0.25em]">
+      <span className="opacity-0">{word}</span>
       <motion.span style={{ opacity }} className="absolute left-0 top-0">
-        {char}
+        {word}
       </motion.span>
     </span>
   );

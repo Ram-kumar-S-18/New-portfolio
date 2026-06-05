@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { FadeIn } from '../components/FadeIn';
 import { ContactButton } from '../components/ContactButton';
 import { Magnet } from '../components/Magnet';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export const HeroSection = () => {
   const navLinks = ["About", "Services", "Projects", "Contact"];
@@ -16,27 +17,36 @@ export const HeroSection = () => {
   return (
     <section id="hero" className="relative h-screen flex flex-col justify-between overflow-x-clip select-none px-6 md:px-10 pb-7 sm:pb-8 md:pb-10">
       {/* Navbar */}
-      <FadeIn delay={0} y={-20} as="nav" className="w-full flex justify-between items-center pt-6 md:pt-8 z-20">
-        {navLinks.map((link, i) => (
-          <motion.button
-            key={i}
-            onClick={() => handleScrollTo(link)}
-            whileHover={{ scale: 1.1, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 15 }}
-            className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] cursor-pointer bg-transparent border-none outline-none relative pb-1 group"
-          >
-            {link}
-            {/* Sliding Underline */}
-            <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#D7E2EA] transition-all duration-300 group-hover:w-full" />
-          </motion.button>
-        ))}
+      <FadeIn delay={0} y={-20} as="nav" className="w-full flex justify-between items-center pt-6 md:pt-8 z-30">
+        <div className="flex gap-4 sm:gap-6 md:gap-8 items-center">
+          {navLinks.map((link, i) => (
+            <motion.button
+              key={i}
+              onClick={() => handleScrollTo(link)}
+              whileHover={{ scale: 1.1, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+              className="text-text-primary font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] cursor-pointer bg-transparent border-none outline-none relative pb-1 group"
+            >
+              {link}
+              {/* Sliding Underline */}
+              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full" />
+            </motion.button>
+          ))}
+        </div>
+        <ThemeToggle />
       </FadeIn>
 
+      {/* Canvas Container Boilerplate */}
+      <div id="hero-canvas-container" className="absolute inset-0 z-0 pointer-events-none" />
+
       {/* Hero Heading Container */}
-      <div className="relative w-full z-20 flex-grow flex items-start justify-center mt-6 sm:mt-4 md:-mt-5 overflow-hidden">
+      <div className="relative w-full z-20 flex-grow flex items-start justify-center mt-8 sm:mt-4 md:-mt-5 overflow-hidden">
         <FadeIn delay={0.15} y={40} className="w-full text-center">
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[14vw] sm:text-[15vw] md:text-[16vw] lg:text-[17.5vw]">
+          <h1 
+            className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full"
+            style={{ fontSize: 'clamp(3.5rem, 16vw, 240px)' }}
+          >
             Hi, i&apos;m ram
           </h1>
         </FadeIn>
@@ -46,7 +56,7 @@ export const HeroSection = () => {
       <FadeIn
         delay={0.6}
         y={30}
-        className="absolute left-1/2 -translate-x-1/2 z-10 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0"
+        className="absolute left-1/2 -translate-x-1/2 z-10 w-[320px] sm:w-[380px] md:w-[480px] lg:w-[560px] bottom-0 origin-bottom"
       >
         <Magnet
           padding={150}
@@ -56,7 +66,8 @@ export const HeroSection = () => {
           className="w-full h-full flex items-center justify-center"
         >
           <img
-            src="/avatar.png?v=2"
+            id="hero-avatar"
+            src="/avatar-removebg-preview.png"
             alt="Ram Portrait"
             className="w-full h-auto object-contain select-none pointer-events-none"
           />
@@ -64,12 +75,12 @@ export const HeroSection = () => {
       </FadeIn>
 
       {/* Bottom Bar */}
-      <div className="w-full flex justify-between items-end z-20">
+      <div className="w-full flex flex-col sm:flex-row justify-between items-center sm:items-end z-20 gap-6 sm:gap-0 mt-auto">
         {/* Left Side: Pitch Text */}
-        <FadeIn delay={0.35} y={20}>
+        <FadeIn delay={0.35} y={20} className="w-full sm:w-auto text-center sm:text-left">
           <p
-            style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
-            className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
+            style={{ fontSize: 'clamp(0.8rem, 1.6vw, 1.5rem)' }}
+            className="text-text-secondary font-light uppercase tracking-widest leading-relaxed max-w-[280px] sm:max-w-[240px] md:max-w-[300px] mx-auto sm:mx-0"
           >
             a full stack engineer architecting seamless logic and bold digital experiences
           </p>
